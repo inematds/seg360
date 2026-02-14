@@ -53,12 +53,12 @@
   - Stories em: `docs/stories/`
   - Repete para cada story de cada epic
   - Dependencia: docs shardados
-  - **Proximo passo:** `*agent sm` → `*draft` para criar primeira story (Epic 1, Story 1.1)
+  - **Proximo passo:** Story 1.2 — Authentication System
 
-### Stories a criar (18 total):
+### Stories (18 total):
 
 #### Epic 1: Foundation & Auth
-  - [ ] Story 1.1: Project Scaffolding & CI/CD
+  - [x] Story 1.1: Project Scaffolding & CI/CD ✅ (implementada)
   - [ ] Story 1.2: Authentication System
   - [ ] Story 1.3: User Profiles & Role-Based Access
   - [ ] Story 1.4: Landing Page & Navigation
@@ -101,3 +101,4 @@
 | 2026-02-13 | 5 | PM | Ajuste PRD — nao necessario (skipped) | ⏭️ Skipped |
 | 2026-02-13 | 6 | PO | Validacao Master Checklist — APPROVED (94%, 0 blockers) | ✅ Concluido |
 | 2026-02-13 | 7 | PO | Shard PRD (9 files) + Architecture (18 files) + symlinks | ✅ Concluido |
+| 2026-02-14 | 8.1.1 | SM+Dev | Story 1.1 criada e implementada: monorepo, Next.js, NestJS, Prisma, Docker, CI | ✅ Concluido |
