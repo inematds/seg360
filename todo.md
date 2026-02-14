@@ -8,8 +8,8 @@
 |-----------|-------|
 | **Projeto** | Seg360 — Marketplace de Seguros contra Calamidades |
 | **Workflow** | Greenfield Full-Stack |
-| **Fase Atual** | 2 — PRD |
-| **Progresso Geral** | 1/8 fases concluidas |
+| **Fase Atual** | 3 — Spec UI/UX |
+| **Progresso Geral** | 2/8 fases concluidas |
 
 ---
 
@@ -20,10 +20,10 @@
   - Consolida pesquisa de mercado em brief estruturado
   - Dependencia: pesquisa de mercado (`docs/pesquisa-mercado-seguros-calamidades.md`) ✅
 
-- [ ] **Fase 2 — PRD (Requisitos do Produto)** (PM)
+- [x] **Fase 2 — PRD (Requisitos do Produto)** (PM) ✅
   - Arquivo: `docs/prd.md`
-  - Cria PRD completo com FRs, NFRs, Epics e Stories
-  - Dependencia: Project Brief
+  - PRD com 14 FRs, 12 NFRs, 6 Epics, 18 Stories com Acceptance Criteria
+  - PM Checklist: READY FOR ARCHITECT
 
 - [ ] **Fase 3 — Spec de UI/UX** (UX Expert)
   - Arquivo: `docs/front-end-spec.md`
@@ -60,3 +60,4 @@
 | Data | Fase | Agente | Acao | Status |
 |------|------|--------|------|--------|
 | 2026-02-13 | 1 | Analyst | Project Brief criado a partir da pesquisa de mercado | ✅ Concluido |
+| 2026-02-13 | 2 | PM | PRD completo: 14 FRs, 12 NFRs, 6 Epics, 18 Stories | ✅ Concluido |
