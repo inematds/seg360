@@ -8,8 +8,8 @@
 |-----------|-------|
 | **Projeto** | Seg360 — Marketplace de Seguros contra Calamidades |
 | **Workflow** | Greenfield Full-Stack |
-| **Fase Atual** | 4 — Arquitetura |
-| **Progresso Geral** | 3/8 fases concluidas |
+| **Fase Atual** | 5 — Ajuste PRD (condicional) |
+| **Progresso Geral** | 4/8 fases concluidas |
 
 ---
 
@@ -30,10 +30,10 @@
   - Design system, user flows, componentes, branding, acessibilidade, responsividade
   - Handoff checklist: completo
 
-- [ ] **Fase 4 — Arquitetura Full-Stack** (Architect)
+- [x] **Fase 4 — Arquitetura Full-Stack** (Architect) ✅
   - Arquivo: `docs/architecture.md`
-  - Tech stack, infraestrutura, API design, data model
-  - Dependencia: PRD + Front-end Spec
+  - Next.js + NestJS + PostgreSQL + Redis + Prisma + AWS/Vercel
+  - Prisma schema completo, API spec, deployment architecture
 
 - [ ] **Fase 5 — Ajuste do PRD** (PM)
   - Atualiza PRD se arquiteto sugerir mudancas
@@ -62,3 +62,4 @@
 | 2026-02-13 | 1 | Analyst | Project Brief criado a partir da pesquisa de mercado | ✅ Concluido |
 | 2026-02-13 | 2 | PM | PRD completo: 14 FRs, 12 NFRs, 6 Epics, 18 Stories | ✅ Concluido |
 | 2026-02-13 | 3 | UX Expert | Front-end spec com design system, flows, componentes | ✅ Concluido |
+| 2026-02-13 | 4 | Architect | Arquitetura full-stack completa com Prisma schema e API spec | ✅ Concluido |
