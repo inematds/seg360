@@ -61,7 +61,7 @@
   - [x] Story 1.1: Project Scaffolding & CI/CD ✅ (implementada)
   - [x] Story 1.2: Authentication System ✅ (implementada)
   - [x] Story 1.3: User Profiles & Role-Based Access ✅ (implementada)
-  - [ ] Story 1.4: Landing Page & Navigation
+  - [x] Story 1.4: Landing Page & Navigation ✅ (implementada)
 
 #### Epic 2: Risk Simulator
   - [ ] Story 2.1: CEP Risk Data Service
@@ -104,3 +104,4 @@
 | 2026-02-14 | 8.1.1 | SM+Dev | Story 1.1 criada e implementada: monorepo, Next.js, NestJS, Prisma, Docker, CI | ✅ Concluido |
 | 2026-02-14 | 8.1.2 | SM+Dev | Story 1.2 implementada: auth (register/login/refresh), JWT, bcrypt, rate limiting, frontend pages | ✅ Concluido |
 | 2026-02-14 | 8.1.3 | SM+Dev | Story 1.3 implementada: RolesGuard, UserModule, perfil, nav condicional, seed admin | ✅ Concluido |
+| 2026-02-14 | 8.1.4 | SM+Dev | Story 1.4 implementada: landing page completa, hero, stats, FAQ, footer, SEO, sitemap | ✅ Concluido |
