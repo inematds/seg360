@@ -60,7 +60,7 @@
 #### Epic 1: Foundation & Auth
   - [x] Story 1.1: Project Scaffolding & CI/CD ✅ (implementada)
   - [x] Story 1.2: Authentication System ✅ (implementada)
-  - [ ] Story 1.3: User Profiles & Role-Based Access
+  - [x] Story 1.3: User Profiles & Role-Based Access ✅ (implementada)
   - [ ] Story 1.4: Landing Page & Navigation
 
 #### Epic 2: Risk Simulator
@@ -103,3 +103,4 @@
 | 2026-02-13 | 7 | PO | Shard PRD (9 files) + Architecture (18 files) + symlinks | ✅ Concluido |
 | 2026-02-14 | 8.1.1 | SM+Dev | Story 1.1 criada e implementada: monorepo, Next.js, NestJS, Prisma, Docker, CI | ✅ Concluido |
 | 2026-02-14 | 8.1.2 | SM+Dev | Story 1.2 implementada: auth (register/login/refresh), JWT, bcrypt, rate limiting, frontend pages | ✅ Concluido |
+| 2026-02-14 | 8.1.3 | SM+Dev | Story 1.3 implementada: RolesGuard, UserModule, perfil, nav condicional, seed admin | ✅ Concluido |
