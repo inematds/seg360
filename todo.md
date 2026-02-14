@@ -8,8 +8,8 @@
 |-----------|-------|
 | **Projeto** | Seg360 — Marketplace de Seguros contra Calamidades |
 | **Workflow** | Greenfield Full-Stack |
-| **Fase Atual** | 3 — Spec UI/UX |
-| **Progresso Geral** | 2/8 fases concluidas |
+| **Fase Atual** | 4 — Arquitetura |
+| **Progresso Geral** | 3/8 fases concluidas |
 
 ---
 
@@ -25,10 +25,10 @@
   - PRD com 14 FRs, 12 NFRs, 6 Epics, 18 Stories com Acceptance Criteria
   - PM Checklist: READY FOR ARCHITECT
 
-- [ ] **Fase 3 — Spec de UI/UX** (UX Expert)
+- [x] **Fase 3 — Spec de UI/UX** (UX Expert) ✅
   - Arquivo: `docs/front-end-spec.md`
-  - Especificacao de interface, fluxos, design system
-  - Dependencia: PRD
+  - Design system, user flows, componentes, branding, acessibilidade, responsividade
+  - Handoff checklist: completo
 
 - [ ] **Fase 4 — Arquitetura Full-Stack** (Architect)
   - Arquivo: `docs/architecture.md`
@@ -61,3 +61,4 @@
 |------|------|--------|------|--------|
 | 2026-02-13 | 1 | Analyst | Project Brief criado a partir da pesquisa de mercado | ✅ Concluido |
 | 2026-02-13 | 2 | PM | PRD completo: 14 FRs, 12 NFRs, 6 Epics, 18 Stories | ✅ Concluido |
+| 2026-02-13 | 3 | UX Expert | Front-end spec com design system, flows, componentes | ✅ Concluido |
