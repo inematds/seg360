@@ -79,9 +79,9 @@
   - [x] Story 4.3: Subscription Management ✅ (implementada)
 
 #### Epic 5: Broker Platform
-  - [ ] Story 5.1: Broker Onboarding & Verification
-  - [ ] Story 5.2: Broker Dashboard & Leads
-  - [ ] Story 5.3: Broker Referral Links & Commission Tracking
+  - [x] Story 5.1: Broker Onboarding & Verification ✅ (implementada)
+  - [x] Story 5.2: Broker Dashboard & Leads ✅ (implementada)
+  - [x] Story 5.3: Broker Referral Links & Commission Tracking ✅ (implementada)
 
 #### Epic 6: Consumer Dashboard & Admin
   - [ ] Story 6.1: Consumer Dashboard
@@ -112,3 +112,4 @@
 | 2026-02-14 | 8.3.2 | SM+Dev | Story 3.2 implementada: CoverageCard, comparador com filtros/ordenacao, quote store, snap scroll mobile | ✅ Concluido |
 | 2026-02-14 | 8.3.3 | SM+Dev | Story 3.3 implementada: wizard 3 passos, mascaras, validacao inline, pre-fill auth, redirect comparador | ✅ Concluido |
 | 2026-02-14 | 8.4.1-3 | SM+Dev | Epic 4 implementado: Payment + Policy models, checkout page, confirmacao, 8 testes, 30 total | ✅ Concluido |
+| 2026-02-14 | 8.5.1-3 | SM+Dev | Epic 5 implementado: BrokerProfile, Lead, Referral, Commission, corretor dashboard, admin, 35 testes | ✅ Concluido |

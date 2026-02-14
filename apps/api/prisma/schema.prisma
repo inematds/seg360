@@ -36,9 +36,13 @@ model User {
   createdAt    DateTime @default(now()) @map("created_at")
   updatedAt    DateTime @updatedAt @map("updated_at")
 
-  quotes   Quote[]
-  payments Payment[]
-  policies Policy[]
+  quotes        Quote[]
+  payments      Payment[]
+  policies      Policy[]
+  brokerProfile BrokerProfile?
+  leads         Lead[]         @relation("BrokerLeads")
+  referrals     Referral[]
+  commissions   Commission[]
 
   @@map("users")
 }
@@ -149,4 +153,90 @@ model Policy {
   @@index([status])
   @@index([policyNumber])
   @@map("policies")
+}
+
+enum BrokerStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+}
+
+model BrokerProfile {
+  id                String       @id @default(uuid())
+  userId            String       @unique @map("user_id")
+  susepRegistration String       @map("susep_registration")
+  companyName       String?      @map("company_name")
+  cnpj              String?
+  region            String?
+  status            BrokerStatus @default(PENDING)
+  verifiedAt        DateTime?    @map("verified_at")
+  createdAt         DateTime     @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("broker_profiles")
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  CONVERTED
+  LOST
+}
+
+model Lead {
+  id            String     @id @default(uuid())
+  brokerId      String     @map("broker_id")
+  consumerName  String     @map("consumer_name")
+  consumerEmail String     @map("consumer_email")
+  consumerPhone String?    @map("consumer_phone")
+  cep           String
+  riskLevel     RiskLevel  @map("risk_level")
+  status        LeadStatus @default(NEW)
+  source        String?
+  notes         String?
+  createdAt     DateTime   @default(now()) @map("created_at")
+
+  broker User @relation("BrokerLeads", fields: [brokerId], references: [id])
+
+  @@index([brokerId])
+  @@index([status])
+  @@map("leads")
+}
+
+model Referral {
+  id               String   @id @default(uuid())
+  brokerId         String   @map("broker_id")
+  code             String   @unique
+  clicks           Int      @default(0)
+  quotesGenerated  Int      @default(0) @map("quotes_generated")
+  salesCompleted   Int      @default(0) @map("sales_completed")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  broker User @relation(fields: [brokerId], references: [id])
+
+  @@index([brokerId])
+  @@map("referrals")
+}
+
+enum CommissionStatus {
+  PENDING
+  PAID
+}
+
+model Commission {
+  id         String           @id @default(uuid())
+  brokerId   String           @map("broker_id")
+  policyId   String           @map("policy_id")
+  amount     Decimal          @db.Decimal(10, 2)
+  percentage Decimal          @db.Decimal(5, 2)
+  status     CommissionStatus @default(PENDING)
+  paidAt     DateTime?        @map("paid_at")
+  createdAt  DateTime         @default(now()) @map("created_at")
+
+  broker User @relation(fields: [brokerId], references: [id])
+
+  @@index([brokerId])
+  @@index([status])
+  @@map("commissions")
 }

@@ -10,6 +10,8 @@ import { RiskModule } from './modules/risk/risk.module';
 import { QuotationModule } from './modules/quotation/quotation.module';
 import { PaymentModule } from './modules/payment/payment.module';
 import { PolicyModule } from './modules/policy/policy.module';
+import { BrokerModule } from './modules/broker/broker.module';
+import { AdminModule } from './modules/admin/admin.module';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { RolesGuard } from './common/guards/roles.guard';
 
@@ -28,6 +30,8 @@ import { RolesGuard } from './common/guards/roles.guard';
     QuotationModule,
     PaymentModule,
     PolicyModule,
+    BrokerModule,
+    AdminModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },
