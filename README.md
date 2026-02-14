@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/Seg360-Marketplace%20de%20Seguros-0066CC?style=for-the-badge&labelColor=003366" alt="Seg360" />
+  <img src="docs/seg360-banner.png" alt="Seg360 — Seguros contra Desastres no Brasil" width="800" />
 </p>
 
 <h1 align="center">Seg360 — Marketplace de Seguros contra Calamidades</h1>
