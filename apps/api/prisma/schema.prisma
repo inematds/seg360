@@ -13,6 +13,13 @@ enum UserRole {
   ADMIN
 }
 
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+  VERY_HIGH
+}
+
 model User {
   id           String   @id @default(uuid())
   email        String   @unique
@@ -25,4 +32,22 @@ model User {
   updatedAt    DateTime @updatedAt @map("updated_at")
 
   @@map("users")
+}
+
+model RiskData {
+  id               String    @id @default(uuid())
+  cep              String    @unique
+  city             String
+  state            String
+  neighborhood     String?
+  riskLevel        RiskLevel @map("risk_level")
+  riskTypes        String[]  @map("risk_types")
+  avgDamage        Decimal   @map("avg_damage") @db.Decimal(12, 2)
+  incidentCount12m Int       @map("incident_count_12m")
+  lastUpdated      DateTime  @map("last_updated")
+  isApproximate    Boolean   @default(false) @map("is_approximate")
+
+  @@index([city, state])
+  @@index([riskLevel])
+  @@map("risk_data")
 }
