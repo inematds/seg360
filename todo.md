@@ -53,6 +53,40 @@
   - Stories em: `docs/stories/`
   - Repete para cada story de cada epic
   - Dependencia: docs shardados
+  - **Proximo passo:** `*agent sm` → `*draft` para criar primeira story (Epic 1, Story 1.1)
+
+### Stories a criar (18 total):
+
+#### Epic 1: Foundation & Auth
+  - [ ] Story 1.1: Project Scaffolding & CI/CD
+  - [ ] Story 1.2: Authentication System
+  - [ ] Story 1.3: User Profiles & Role-Based Access
+  - [ ] Story 1.4: Landing Page & Navigation
+
+#### Epic 2: Risk Simulator
+  - [ ] Story 2.1: CEP Risk Data Service
+  - [ ] Story 2.2: Risk Simulator Frontend
+  - [ ] Story 2.3: SEO Landing Pages by Region
+
+#### Epic 3: Quotation Engine
+  - [ ] Story 3.1: Insurtech API Integration Service
+  - [ ] Story 3.2: Coverage Comparator
+  - [ ] Story 3.3: Quotation Wizard
+
+#### Epic 4: Digital Contracting
+  - [ ] Story 4.1: Checkout & Payment Integration
+  - [ ] Story 4.2: Policy Issuance
+  - [ ] Story 4.3: Subscription Management
+
+#### Epic 5: Broker Platform
+  - [ ] Story 5.1: Broker Onboarding & Verification
+  - [ ] Story 5.2: Broker Dashboard & Leads
+  - [ ] Story 5.3: Broker Referral Links & Commission Tracking
+
+#### Epic 6: Consumer Dashboard & Admin
+  - [ ] Story 6.1: Consumer Dashboard
+  - [ ] Story 6.2: Admin Panel - Platform Management
+  - [ ] Story 6.3: Email Notifications System
 
 ---
 
