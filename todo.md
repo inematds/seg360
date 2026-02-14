@@ -64,7 +64,7 @@
   - [x] Story 1.4: Landing Page & Navigation ✅ (implementada)
 
 #### Epic 2: Risk Simulator
-  - [ ] Story 2.1: CEP Risk Data Service
+  - [x] Story 2.1: CEP Risk Data Service ✅ (implementada)
   - [ ] Story 2.2: Risk Simulator Frontend
   - [ ] Story 2.3: SEO Landing Pages by Region
 
@@ -105,3 +105,4 @@
 | 2026-02-14 | 8.1.2 | SM+Dev | Story 1.2 implementada: auth (register/login/refresh), JWT, bcrypt, rate limiting, frontend pages | ✅ Concluido |
 | 2026-02-14 | 8.1.3 | SM+Dev | Story 1.3 implementada: RolesGuard, UserModule, perfil, nav condicional, seed admin | ✅ Concluido |
 | 2026-02-14 | 8.1.4 | SM+Dev | Story 1.4 implementada: landing page completa, hero, stats, FAQ, footer, SEO, sitemap | ✅ Concluido |
+| 2026-02-14 | 8.2.1 | SM+Dev | Story 2.1 implementada: RiskData model, ViaCEP, seed 16 entradas, 20 testes | ✅ Concluido |
