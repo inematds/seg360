@@ -8,8 +8,8 @@
 |-----------|-------|
 | **Projeto** | Seg360 — Marketplace de Seguros contra Calamidades |
 | **Workflow** | Greenfield Full-Stack |
-| **Fase Atual** | 5 — Ajuste PRD (condicional) |
-| **Progresso Geral** | 4/8 fases concluidas |
+| **Fase Atual** | 7 — Shard dos Documentos |
+| **Progresso Geral** | 6/8 fases concluidas |
 
 ---
 
@@ -35,13 +35,14 @@
   - Next.js + NestJS + PostgreSQL + Redis + Prisma + AWS/Vercel
   - Prisma schema completo, API spec, deployment architecture
 
-- [ ] **Fase 5 — Ajuste do PRD** (PM)
-  - Atualiza PRD se arquiteto sugerir mudancas
-  - Condicional: depende do output da Fase 4
+- [x] **Fase 5 — Ajuste do PRD** (PM) ⏭️ SKIPPED
+  - Arquitetura nao sugeriu mudancas ao PRD
+  - PRD permanece inalterado
 
-- [ ] **Fase 6 — Validacao (Master Checklist)** (PO)
-  - Valida consistencia entre todos os documentos
-  - Dependencia: todos os docs anteriores
+- [x] **Fase 6 — Validacao (Master Checklist)** (PO) ✅
+  - Arquivo: `docs/po-validation-report.md`
+  - Resultado: APPROVED (94% readiness, 0 blockers)
+  - Todos os documentos alinhados entre si
 
 - [ ] **Fase 7 — Shard dos Documentos** (PO)
   - Arquivos: `docs/prd/`, `docs/architecture/`
@@ -63,3 +64,5 @@
 | 2026-02-13 | 2 | PM | PRD completo: 14 FRs, 12 NFRs, 6 Epics, 18 Stories | ✅ Concluido |
 | 2026-02-13 | 3 | UX Expert | Front-end spec com design system, flows, componentes | ✅ Concluido |
 | 2026-02-13 | 4 | Architect | Arquitetura full-stack completa com Prisma schema e API spec | ✅ Concluido |
+| 2026-02-13 | 5 | PM | Ajuste PRD — nao necessario (skipped) | ⏭️ Skipped |
+| 2026-02-13 | 6 | PO | Validacao Master Checklist — APPROVED (94%, 0 blockers) | ✅ Concluido |
