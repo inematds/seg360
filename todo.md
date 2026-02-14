@@ -1,0 +1,62 @@
+# Seg360 — Plano de Execucao
+
+> Atualizado automaticamente pelo BMad Orchestrator a cada fase concluida.
+
+## Visao Geral
+
+| Indicador | Valor |
+|-----------|-------|
+| **Projeto** | Seg360 — Marketplace de Seguros contra Calamidades |
+| **Workflow** | Greenfield Full-Stack |
+| **Fase Atual** | 2 — PRD |
+| **Progresso Geral** | 1/8 fases concluidas |
+
+---
+
+## Fases do Planejamento
+
+- [x] **Fase 1 — Project Brief** (Analyst) ✅
+  - Arquivo: `docs/project-brief.md`
+  - Consolida pesquisa de mercado em brief estruturado
+  - Dependencia: pesquisa de mercado (`docs/pesquisa-mercado-seguros-calamidades.md`) ✅
+
+- [ ] **Fase 2 — PRD (Requisitos do Produto)** (PM)
+  - Arquivo: `docs/prd.md`
+  - Cria PRD completo com FRs, NFRs, Epics e Stories
+  - Dependencia: Project Brief
+
+- [ ] **Fase 3 — Spec de UI/UX** (UX Expert)
+  - Arquivo: `docs/front-end-spec.md`
+  - Especificacao de interface, fluxos, design system
+  - Dependencia: PRD
+
+- [ ] **Fase 4 — Arquitetura Full-Stack** (Architect)
+  - Arquivo: `docs/architecture.md`
+  - Tech stack, infraestrutura, API design, data model
+  - Dependencia: PRD + Front-end Spec
+
+- [ ] **Fase 5 — Ajuste do PRD** (PM)
+  - Atualiza PRD se arquiteto sugerir mudancas
+  - Condicional: depende do output da Fase 4
+
+- [ ] **Fase 6 — Validacao (Master Checklist)** (PO)
+  - Valida consistencia entre todos os documentos
+  - Dependencia: todos os docs anteriores
+
+- [ ] **Fase 7 — Shard dos Documentos** (PO)
+  - Arquivos: `docs/prd/`, `docs/architecture/`
+  - Quebra docs grandes em shards para desenvolvimento
+  - Dependencia: validacao PO aprovada
+
+- [ ] **Fase 8 — Ciclo de Desenvolvimento** (SM → Dev → QA)
+  - Stories em: `docs/stories/`
+  - Repete para cada story de cada epic
+  - Dependencia: docs shardados
+
+---
+
+## Log de Execucao
+
+| Data | Fase | Agente | Acao | Status |
+|------|------|--------|------|--------|
+| 2026-02-13 | 1 | Analyst | Project Brief criado a partir da pesquisa de mercado | ✅ Concluido |
