@@ -66,7 +66,7 @@
 #### Epic 2: Risk Simulator
   - [x] Story 2.1: CEP Risk Data Service ✅ (implementada)
   - [x] Story 2.2: Risk Simulator Frontend ✅ (implementada)
-  - [ ] Story 2.3: SEO Landing Pages by Region
+  - [x] Story 2.3: SEO Landing Pages by Region ✅ (implementada)
 
 #### Epic 3: Quotation Engine
   - [ ] Story 3.1: Insurtech API Integration Service
@@ -107,3 +107,4 @@
 | 2026-02-14 | 8.1.4 | SM+Dev | Story 1.4 implementada: landing page completa, hero, stats, FAQ, footer, SEO, sitemap | ✅ Concluido |
 | 2026-02-14 | 8.2.1 | SM+Dev | Story 2.1 implementada: RiskData model, ViaCEP, seed 16 entradas, 20 testes | ✅ Concluido |
 | 2026-02-14 | 8.2.2 | SM+Dev | Story 2.2 implementada: simulador frontend, risk badge, URL compartilhavel | ✅ Concluido |
+| 2026-02-14 | 8.2.3 | SM+Dev | Story 2.3 implementada: 10 paginas SEO regionais com SSG, JSON-LD, sitemap | ✅ Concluido |
