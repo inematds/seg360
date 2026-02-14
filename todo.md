@@ -71,7 +71,7 @@
 #### Epic 3: Quotation Engine
   - [x] Story 3.1: Insurtech API Integration Service ✅ (implementada)
   - [x] Story 3.2: Coverage Comparator ✅ (implementada)
-  - [ ] Story 3.3: Quotation Wizard
+  - [x] Story 3.3: Quotation Wizard ✅ (implementada)
 
 #### Epic 4: Digital Contracting
   - [ ] Story 4.1: Checkout & Payment Integration
@@ -110,3 +110,4 @@
 | 2026-02-14 | 8.2.3 | SM+Dev | Story 2.3 implementada: 10 paginas SEO regionais com SSG, JSON-LD, sitemap | ✅ Concluido |
 | 2026-02-14 | 8.3.1 | SM+Dev | Story 3.1 implementada: InsurtechProvider, MockAdapter, QuotationModule, 22 testes | ✅ Concluido |
 | 2026-02-14 | 8.3.2 | SM+Dev | Story 3.2 implementada: CoverageCard, comparador com filtros/ordenacao, quote store, snap scroll mobile | ✅ Concluido |
+| 2026-02-14 | 8.3.3 | SM+Dev | Story 3.3 implementada: wizard 3 passos, mascaras, validacao inline, pre-fill auth, redirect comparador | ✅ Concluido |
