@@ -18,3 +18,5 @@ export interface HealthCheckResponse {
   database: 'connected' | 'disconnected';
   timestamp: string;
 }
+
+export * from './insurtech';

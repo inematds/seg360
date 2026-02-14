@@ -69,7 +69,7 @@
   - [x] Story 2.3: SEO Landing Pages by Region ✅ (implementada)
 
 #### Epic 3: Quotation Engine
-  - [ ] Story 3.1: Insurtech API Integration Service
+  - [x] Story 3.1: Insurtech API Integration Service ✅ (implementada)
   - [ ] Story 3.2: Coverage Comparator
   - [ ] Story 3.3: Quotation Wizard
 
@@ -108,3 +108,4 @@
 | 2026-02-14 | 8.2.1 | SM+Dev | Story 2.1 implementada: RiskData model, ViaCEP, seed 16 entradas, 20 testes | ✅ Concluido |
 | 2026-02-14 | 8.2.2 | SM+Dev | Story 2.2 implementada: simulador frontend, risk badge, URL compartilhavel | ✅ Concluido |
 | 2026-02-14 | 8.2.3 | SM+Dev | Story 2.3 implementada: 10 paginas SEO regionais com SSG, JSON-LD, sitemap | ✅ Concluido |
+| 2026-02-14 | 8.3.1 | SM+Dev | Story 3.1 implementada: InsurtechProvider, MockAdapter, QuotationModule, 22 testes | ✅ Concluido |

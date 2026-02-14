@@ -7,6 +7,7 @@ import { HealthModule } from './modules/health/health.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { UserModule } from './modules/user/user.module';
 import { RiskModule } from './modules/risk/risk.module';
+import { QuotationModule } from './modules/quotation/quotation.module';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { RolesGuard } from './common/guards/roles.guard';
 
@@ -22,6 +23,7 @@ import { RolesGuard } from './common/guards/roles.guard';
     AuthModule,
     UserModule,
     RiskModule,
+    QuotationModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },

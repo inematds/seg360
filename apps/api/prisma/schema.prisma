@@ -20,6 +20,11 @@ enum RiskLevel {
   VERY_HIGH
 }
 
+enum PropertyType {
+  HOUSE
+  APARTMENT
+}
+
 model User {
   id           String   @id @default(uuid())
   email        String   @unique
@@ -30,6 +35,8 @@ model User {
   cpf          String?
   createdAt    DateTime @default(now()) @map("created_at")
   updatedAt    DateTime @updatedAt @map("updated_at")
+
+  quotes Quote[]
 
   @@map("users")
 }
@@ -50,4 +57,27 @@ model RiskData {
   @@index([city, state])
   @@index([riskLevel])
   @@map("risk_data")
+}
+
+model Quote {
+  id              String       @id @default(uuid())
+  userId          String?      @map("user_id")
+  cep             String
+  riskLevel       RiskLevel    @map("risk_level")
+  providerName    String       @map("provider_name")
+  planName        String       @map("plan_name")
+  monthlyPremium  Decimal      @map("monthly_premium") @db.Decimal(10, 2)
+  coverageAmount  Decimal      @map("coverage_amount") @db.Decimal(12, 2)
+  coverageDetails Json         @map("coverage_details")
+  propertyType    PropertyType @map("property_type")
+  propertyValue   Decimal      @map("property_value") @db.Decimal(12, 2)
+  validUntil      DateTime     @map("valid_until")
+  referralCode    String?      @map("referral_code")
+  createdAt       DateTime     @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([referralCode])
+  @@map("quotes")
 }
