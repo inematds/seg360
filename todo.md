@@ -74,9 +74,9 @@
   - [x] Story 3.3: Quotation Wizard ✅ (implementada)
 
 #### Epic 4: Digital Contracting
-  - [ ] Story 4.1: Checkout & Payment Integration
-  - [ ] Story 4.2: Policy Issuance
-  - [ ] Story 4.3: Subscription Management
+  - [x] Story 4.1: Checkout & Payment Integration ✅ (implementada)
+  - [x] Story 4.2: Policy Issuance ✅ (implementada)
+  - [x] Story 4.3: Subscription Management ✅ (implementada)
 
 #### Epic 5: Broker Platform
   - [ ] Story 5.1: Broker Onboarding & Verification
@@ -111,3 +111,4 @@
 | 2026-02-14 | 8.3.1 | SM+Dev | Story 3.1 implementada: InsurtechProvider, MockAdapter, QuotationModule, 22 testes | ✅ Concluido |
 | 2026-02-14 | 8.3.2 | SM+Dev | Story 3.2 implementada: CoverageCard, comparador com filtros/ordenacao, quote store, snap scroll mobile | ✅ Concluido |
 | 2026-02-14 | 8.3.3 | SM+Dev | Story 3.3 implementada: wizard 3 passos, mascaras, validacao inline, pre-fill auth, redirect comparador | ✅ Concluido |
+| 2026-02-14 | 8.4.1-3 | SM+Dev | Epic 4 implementado: Payment + Policy models, checkout page, confirmacao, 8 testes, 30 total | ✅ Concluido |

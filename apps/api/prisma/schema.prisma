@@ -36,7 +36,9 @@ model User {
   createdAt    DateTime @default(now()) @map("created_at")
   updatedAt    DateTime @updatedAt @map("updated_at")
 
-  quotes Quote[]
+  quotes   Quote[]
+  payments Payment[]
+  policies Policy[]
 
   @@map("users")
 }
@@ -75,9 +77,76 @@ model Quote {
   referralCode    String?      @map("referral_code")
   createdAt       DateTime     @default(now()) @map("created_at")
 
-  user User? @relation(fields: [userId], references: [id])
+  user     User?    @relation(fields: [userId], references: [id])
+  payment  Payment?
+  policy   Policy?
 
   @@index([userId])
   @@index([referralCode])
   @@map("quotes")
+}
+
+enum PaymentMethod {
+  PIX
+  CARD
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+model Payment {
+  id           String        @id @default(uuid())
+  userId       String        @map("user_id")
+  quoteId      String        @unique @map("quote_id")
+  method       PaymentMethod
+  amount       Decimal       @db.Decimal(10, 2)
+  status       PaymentStatus @default(PENDING)
+  gatewayId    String?       @map("gateway_id")
+  pixCode      String?       @map("pix_code")
+  pixQrCode    String?       @map("pix_qr_code")
+  paidAt       DateTime?     @map("paid_at")
+  createdAt    DateTime      @default(now()) @map("created_at")
+
+  user   User   @relation(fields: [userId], references: [id])
+  quote  Quote  @relation(fields: [quoteId], references: [id])
+  policy Policy?
+
+  @@index([userId])
+  @@index([status])
+  @@map("payments")
+}
+
+enum PolicyStatus {
+  ACTIVE
+  CANCELLED
+  EXPIRED
+  SUSPENDED
+}
+
+model Policy {
+  id               String       @id @default(uuid())
+  userId           String       @map("user_id")
+  quoteId          String       @unique @map("quote_id")
+  paymentId        String       @unique @map("payment_id")
+  policyNumber     String       @unique @map("policy_number")
+  providerPolicyId String?      @map("provider_policy_id")
+  status           PolicyStatus @default(ACTIVE)
+  startDate        DateTime     @map("start_date")
+  endDate          DateTime     @map("end_date")
+  coverageDetails  Json         @map("coverage_details")
+  monthlyPremium   Decimal      @map("monthly_premium") @db.Decimal(10, 2)
+  createdAt        DateTime     @default(now()) @map("created_at")
+
+  user    User    @relation(fields: [userId], references: [id])
+  quote   Quote   @relation(fields: [quoteId], references: [id])
+  payment Payment @relation(fields: [paymentId], references: [id])
+
+  @@index([userId])
+  @@index([status])
+  @@index([policyNumber])
+  @@map("policies")
 }
