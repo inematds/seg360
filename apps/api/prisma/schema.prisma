@@ -240,3 +240,24 @@ model Commission {
   @@index([status])
   @@map("commissions")
 }
+
+enum EmailStatus {
+  SENT
+  FAILED
+}
+
+model EmailLog {
+  id         String      @id @default(uuid())
+  userId     String?     @map("user_id")
+  templateId String      @map("template_id")
+  toEmail    String      @map("to_email")
+  subject    String
+  status     EmailStatus @default(SENT)
+  attempts   Int         @default(1)
+  sentAt     DateTime?   @map("sent_at")
+  createdAt  DateTime    @default(now()) @map("created_at")
+
+  @@index([userId])
+  @@index([templateId])
+  @@map("email_logs")
+}
