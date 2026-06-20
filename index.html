@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seg360 — Marketplace de seguros contra calamidades</title>
+<meta name="description" content="Seg360 é o primeiro marketplace brasileiro de seguros contra calamidades naturais: simulador de risco por CEP, cotação em 60 segundos e contratação 100% online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
+    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1;
+    color-scheme:light;
+  }
+  body.light .hero .glow{opacity:.5}
+  body.light pre{background:#0e0e14;color:#d6d6e0}
+  body.light pre .c{color:#8a8a98}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}
+  a{color:var(--amb);text-decoration:none}
+  code,pre{font-family:"JetBrains Mono",monospace}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  .mut{color:var(--mut)} .amb{color:var(--amb)}
+  .chip{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600;font-family:Sora}
+  nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:rgba(12,12,16,.78);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+  nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
+  nav .brand .emoji{font-size:1.25rem}
+  nav .sep{color:var(--mut);opacity:.45}
+  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .inema:hover{filter:brightness(1.15)}
+  nav .links{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:.92rem}
+  nav .links a.sec{color:var(--mut)} nav .links a.sec:hover{color:var(--txt)}
+  .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
+  .tgl:hover{border-color:var(--amb)}
+  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  @media(max-width:760px){nav .links a.sec{display:none}}
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero .glow{position:absolute;inset:-40% -20% auto auto;width:70%;height:600px;background:radial-gradient(closest-side,rgba(226,162,59,.22),transparent 70%);pointer-events:none}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:74px 22px}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;letter-spacing:-.025em}
+  .hero p.lead{font-size:1.18rem;color:var(--mut);margin:1.1em 0 1.6em;max-width:34ch}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
+  .hero figure img{width:100%;display:block}
+  @media(max-width:780px){.hero .wrap{grid-template-columns:1fr;padding:48px 22px}}
+  section{padding:62px 0;border-bottom:1px solid var(--line)}
+  section h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.02em}
+  section .sub{color:var(--mut);margin:.6em 0 2em;max-width:62ch}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:820px){.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:540px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{font-size:1.05rem;margin-bottom:.4em}
+  .card p{color:var(--mut);font-size:.92rem;margin:0}
+  .num{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:8px;background:rgba(226,162,59,.14);color:var(--amb);font-family:Sora;font-weight:800;font-size:.9rem;margin-bottom:.7em}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .flow span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.45em .9em;font-size:.85rem;font-family:Sora;font-weight:600}
+  .flow .arr{color:var(--amb);border:none;background:none;padding:0 .1em}
+  pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}
+  pre .c{color:#6f6f7c} pre .k{color:var(--amb2)} pre .s{color:#9ece6a}
+  .step{display:grid;grid-template-columns:46px 1fr;gap:16px;margin-bottom:26px}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step h3{font-size:1.12rem;margin-bottom:.3em}
+  .step p{color:var(--mut);margin:.2em 0 .7em}
+  .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:680px){.ex{grid-template-columns:1fr}}
+  .ex figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .ex figure img{width:100%;display:block}
+  .ex figcaption{padding:12px 14px;font-size:.88rem;color:var(--mut);background:var(--card)}
+  .phase{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .phase:last-child{border:none}
+  .phase .tag{flex:0 0 92px;font-family:Sora;font-weight:800;color:var(--amb)}
+  .phase .d strong{display:block;margin-bottom:.2em}
+  .phase .d span{color:var(--mut);font-size:.92rem}
+  footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
+  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top"><span class="emoji">🛡️</span> Seg360</a>
+  <span class="sep">|</span>
+  <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+  <div class="links">
+    <a class="sec" href="#oque">O que é</a>
+    <a class="sec" href="#fluxo">Como funciona</a>
+    <a class="sec" href="#guia">Guia de uso</a>
+    <a class="sec" href="#exemplos">Exemplos</a>
+    <a class="sec" href="#roadmap">Roadmap</a>
+    <button class="tgl" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">🌙</button>
+    <a class="btn" href="https://github.com/inematds/seg360" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div>
+      <span class="chip">Marketplace de seguros · calamidades</span>
+      <h1>Proteção 360° contra <span class="amb">desastres</span> naturais</h1>
+      <p class="lead">O primeiro marketplace brasileiro de seguros contra enchentes, deslizamentos, vendavais e granizo — com simulador de risco por CEP, cotação em 60 segundos e contratação 100% online.</p>
+      <div class="cta">
+        <a class="btn" href="#guia">Começar o guia</a>
+        <a class="btn ghost" href="https://github.com/inematds/seg360" target="_blank" rel="noopener">Ver no GitHub</a>
+      </div>
+    </div>
+    <figure><pre><span class="c"># Clonar e instalar</span>
+<span class="k">git clone</span> <span class="s">https://github.com/inematds/seg360.git</span>
+<span class="k">cd</span> seg360
+<span class="k">npm install</span>
+<span class="k">docker compose</span> up -d</pre></figure>
+  </div>
+</header>
+
+<section id="oque"><div class="wrap">
+  <span class="chip">O que é</span>
+  <h2>Seguro contra calamidades, acessível e digital</h2>
+  <p class="sub">O Seg360 conecta consumidores, corretores e seguradoras/insurtechs num ecossistema digital focado em educação sobre risco, cotação instantânea e contratação online. O nome representa a proteção 360° contra todos os tipos de risco em todas as regiões do Brasil.</p>
+  <div class="grid g3">
+    <div class="card"><h3>🛡️ Simulador de risco por CEP</h3><p>Ferramenta viral que mostra o risco real de desastre na região usando dados públicos (Cemaden, IBGE, Defesa Civil).</p></div>
+    <div class="card"><h3>🛡️ Cotação em 60 segundos</h3><p>Wizard de 3 passos, 100% digital, com comparador de coberturas em linguagem simples (o que cobre e o que NÃO cobre).</p></div>
+    <div class="card"><h3>🛡️ Micro-seguros acessíveis</h3><p>Planos a partir de R$9,90/mês via Pix, modelo de assinatura sem fidelidade, e plataforma para corretores com leads e comissões.</p></div>
+  </div>
+</div></section>
+
+<section id="fluxo"><div class="wrap">
+  <span class="chip">Como funciona</span>
+  <h2>Do CEP à apólice emitida</h2>
+  <p class="sub">O consumidor entende o próprio risco, cota, compara, contrata e gerencia a apólice. Corretores recebem leads e comissões; admins acompanham métricas e aprovam corretores.</p>
+  <div class="flow">
+    <span>Simular risco (CEP)</span><span class="arr">→</span>
+    <span>Cotar</span><span class="arr">→</span>
+    <span>Comparar coberturas</span><span class="arr">→</span>
+    <span>Contratar (Pix/cartão)</span><span class="arr">→</span>
+    <span>Apólice + painel</span>
+  </div>
+  <div class="grid g3" style="margin-top:26px">
+    <div class="card"><h3>Para consumidores</h3><p>Simulador, cotação instantânea, comparador, contratação via Pix/cartão, painel de apólices e gestão de assinatura.</p></div>
+    <div class="card"><h3>Para corretores</h3><p>Onboarding com validação SUSEP, dashboard de métricas, gestão de leads, links de referência rastreáveis e comissões.</p></div>
+    <div class="card"><h3>Para administradores</h3><p>Métricas da plataforma (GMV, conversão), gestão e verificação de corretores no workflow PENDING → ACTIVE.</p></div>
+  </div>
+</div></section>
+
+<section id="pre"><div class="wrap">
+  <span class="chip">Pré-requisitos</span>
+  <h2>O que você precisa antes de começar</h2>
+  <p class="sub">Seg360 é um monorepo (Turborepo) com frontend Next.js e backend NestJS + Prisma. PostgreSQL e Redis sobem via Docker.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Node.js + npm</h3><p>Node.js 20+ e npm 10+ para os workspaces do monorepo (apps/web + apps/api).</p><pre><span class="c"># verificar versões</span>
+<span class="k">node -v</span> && <span class="k">npm -v</span></pre></div>
+    <div class="card"><h3>Docker e Docker Compose</h3><p>Para PostgreSQL 16 e Redis 7 em containers.</p><pre><span class="c"># verificar Docker</span>
+<span class="k">docker compose version</span></pre></div>
+    <div class="card"><h3>Git</h3><p>Para clonar o repositório e versionar o projeto.</p><pre><span class="c"># clonar o projeto</span>
+<span class="k">git clone</span> <span class="s">https://github.com/inematds/seg360.git</span></pre></div>
+  </div>
+</div></section>
+
+<section id="guia"><div class="wrap">
+  <span class="chip">Guia de uso · passo a passo</span>
+  <h2>Rodando o Seg360 localmente</h2>
+  <p class="sub">Siga o setup local do repositório: instalar, configurar ambiente, subir banco, gerar Prisma + migrations, popular e iniciar os serviços.</p>
+
+  <div class="step"><div class="b">1</div><div>
+    <h3>Clone e instale</h3>
+    <p>Baixe o código e instale as dependências de todos os workspaces.</p>
+<pre><span class="k">git clone</span> <span class="s">https://github.com/inematds/seg360.git</span>
+<span class="k">cd</span> seg360
+<span class="k">npm install</span></pre>
+  </div></div>
+
+  <div class="step"><div class="b">2</div><div>
+    <h3>Configure as variáveis de ambiente</h3>
+    <p>Copie o exemplo e ajuste conforme seu ambiente.</p>
+<pre><span class="k">cp</span> .env.example .env</pre>
+  </div></div>
+
+  <div class="step"><div class="b">3</div><div>
+    <h3>Suba PostgreSQL e Redis</h3>
+    <p>Os serviços de banco e cache rodam via Docker.</p>
+<pre><span class="k">docker compose</span> up -d</pre>
+  </div></div>
+
+  <div class="step"><div class="b">4</div><div>
+    <h3>Gere o Prisma Client e rode as migrations</h3>
+    <p>Dentro de apps/api, com a DATABASE_URL apontando para o banco local.</p>
+<pre><span class="k">cd</span> apps/api
+<span class="k">npx prisma generate</span>
+<span class="k">npx prisma migrate dev</span></pre>
+  </div></div>
+
+  <div class="step"><div class="b">5</div><div>
+    <h3>Popule o banco (seed)</h3>
+    <p>Carrega dados de risco e o usuário admin padrão.</p>
+<pre><span class="k">npx ts-node prisma/seed.ts</span>  <span class="c"># admin@seg360.com.br</span></pre>
+  </div></div>
+
+  <div class="step"><div class="b">6</div><div>
+    <h3>Inicie API e frontend</h3>
+    <p>Backend na 3001 e frontend na 3000, cada um em seu terminal.</p>
+<pre><span class="k">cd</span> apps/api && <span class="k">npm run dev</span>   <span class="c"># API :3001</span>
+<span class="k">cd</span> apps/web && <span class="k">npm run dev</span>   <span class="c"># Web :3000</span></pre>
+  </div></div>
+</div></section>
+
+<section id="exemplos"><div class="wrap">
+  <span class="chip">Exemplos</span>
+  <h2>O que a plataforma resolve</h2>
+  <p class="sub">Funcionalidades reais já entregues no MVP, para cada tipo de usuário do marketplace.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Descobrir o risco da sua casa</h3><p>Digite o CEP e veja nível de risco, histórico de desastres e prejuízo médio na região — base para decidir se contratar.</p></div>
+    <div class="card"><h3>Cotar e contratar em minutos</h3><p>Wizard de 3 passos, comparador lado a lado e checkout com Pix (QR Code) ou cartão, com emissão imediata da apólice.</p></div>
+    <div class="card"><h3>Corretor com leads quentes</h3><p>Onboarding com validação SUSEP, links de referência rastreáveis (cliques, cotações, vendas) e comissões calculadas na venda.</p></div>
+    <div class="card"><h3>SEO regional</h3><p>Páginas SSG por estado/cidade com JSON-LD e sitemap automático para captar buscas locais sobre seguro contra enchente.</p></div>
+  </div>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+  <span class="chip">Roadmap</span>
+  <h2>Onde o Seg360 está e para onde vai</h2>
+  <p class="sub">O MVP está completo com 39 testes. Os próximos passos trocam os mocks por integrações reais e preparam o deploy.</p>
+  <div class="phase"><div class="tag">Pronto</div><div class="d"><strong>MVP completo</strong><span>Auth JWT + RBAC, simulador de risco, cotação, comparador, checkout, emissão de apólice, painéis de consumidor/corretor/admin e e-mails.</span></div></div>
+  <div class="phase"><div class="tag">Próximo</div><div class="d"><strong>Integrações reais</strong><span>Pagamento (Asaas/Stripe/Mercado Pago), insurtechs (Simple2u, 88i) e envio real de e-mail (AWS SES/SendGrid).</span></div></div>
+  <div class="phase"><div class="tag">Próximo</div><div class="d"><strong>Qualidade e deploy</strong><span>Testes E2E (Cypress/Playwright), cache Redis, monitoramento (Sentry) e deploy em Vercel + Railway + Neon.</span></div></div>
+  <div class="phase"><div class="tag">Fase 2+</div><div class="d"><strong>Visão de longo prazo</strong><span>Alertas climáticos (Cemaden/INMET), app mobile, sinistro digital, white-label, embedded insurance e expansão na América Latina.</span></div></div>
+</div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="pill">Next.js 14</div><div class="pill">NestJS 10 · Prisma</div><div class="pill">PostgreSQL 16 · TypeScript · Turborepo</div>
+    <p style="margin-top:18px">Seg360 · Marketplace de seguros contra calamidades ·
+      <a href="https://github.com/inematds/seg360">inematds/seg360</a> ·
+      <a href="https://inema.club">INEMA.CLUB</a></p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var KEY='seg360-theme';
+    var b=document.body, t=document.getElementById('themeToggle');
+    if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; }
+    t.addEventListener('click',function(){
+      var light=b.classList.toggle('light');
+      t.textContent=light?'☀️':'🌙';
+      localStorage.setItem(KEY, light?'light':'dark');
+    });
+  })();
+</script>
+</body>
+</html>
